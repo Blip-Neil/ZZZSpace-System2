@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ listing['title'] }}{% endblock %}
+
+{% block content %}
+<style>
+body {
+  background-color: white !important;
+  background-image: none !important;
+}
+</style>
+<div class="mb-3">
+  <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill px-4">← Back</a>
+</div>
+<div class="mb-3">
+  <label for="directLinkInput" class="form-label mb-1"><strong>Direct listing link</strong></label>
+  <div class="input-group">
+    <input id="directLinkInput" type="text" class="form-control" readonly value="{{ url_for('listing_detail', listing_id=listing['id'], _external=True) }}" />
+    <button type="button" class="btn btn-outline-secondary" onclick="copyDirectLink()">Copy</button>
+  </div>
+</div>
+
+<div class="row gy-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm rounded-4 overflow-hidden">
+      <img src="{{ listing['image_url'] }}" class="img-fluid" alt="{{ listing['title'] }}" />
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h1 class="mb-3">{{ listing['title'] }}</h1>
+    <p class="text-success fw-bold fs-4 mb-3">₱{{ "%.0f"|format(listing['price']) }} / month</p>
+    <p class="mb-2"><strong>Location:</strong> {{ listing['location'] }}</p>
+    <p class="mb-2"><strong>Type:</strong> {{ listing['type'] }}</p>
+    <p class="mb-2"><strong>Rooms available:</strong> {{ listing['rooms_available'] }}</p>
+    <p class="mb-2"><strong>Size:</strong> {{ listing['size'] }}</p>
+    {% set status = 'Occupied' %}
+    {% set status_class = 'bg-danger' %}
+    {% if listing['rooms_available']|int > 1 %}
+      {% set status = 'Available' %}{% set status_class = 'bg-success' %}
+    {% elif listing['rooms_available']|int == 1 %}
+      {% set status = 'Shared' %}{% set status_class = 'bg-warning text-dark' %}
+    {% endif %}
+    <p class="mb-2"><strong>Status:</strong> <span class="badge {{ status_class }}">{{ status }}</span></p>
+    {% if listing['landlord_name'] %}
+    <p class="mb-2"><strong>Landlord:</strong> {{ listing['landlord_name'] }}</p>
+    {% endif %}
+
+    <div class="amenities mt-4">
+      <h5>Amenities</h5>
+      <ul class="list-unstyled">
+        <li>• Wi-Fi</li>
+        <li>• Study Area</li>
+        <li>• Water</li>
+        <li>• Electricity</li>
+      </ul>
+    </div>
+
+    <div class="mt-4 mb-4">
+      <h5>Description</h5>
+      <p class="text-muted">{{ listing['description'] }}</p>
+    </div>
+
+    <div class="d-flex gap-3 flex-column flex-sm-row">
+      {% if listing['landlord_email'] %}
+      <a href="mailto:{{ listing['landlord_email'] }}?subject=Inquiry about {{ listing['title'] }}" class="btn btn-success rounded-pill px-4">Message</a>
+      {% endif %}
+      {% if listing['landlord_phone'] %}
+      <a href="tel:{{ listing['landlord_phone'] }}" class="btn btn-outline-success rounded-pill px-4">Contact Landlord</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function copyDirectLink() {
+  const linkInput = document.getElementById('directLinkInput');
+  linkInput.select();
+  linkInput.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(linkInput.value).then(() => {
+    alert('Direct listing link copied to clipboard.');
+  }).catch(() => {
+    alert('Unable to copy link automatically. Please copy it manually.');
+  });
+}
+</script>
+{% endblock %}

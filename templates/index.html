@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm rounded-4">
+      <div class="card-body p-5">
+        <h2 class="mb-4 text-center">Welcome to Zzzpace</h2>
+        <p class="text-muted text-center mb-4">Find your space. Live your pace.</p>
+        <form method="POST" action="{{ url_for('login') }}">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control rounded-pill" placeholder="you@example.com" required />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control rounded-pill" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn btn-success w-100 rounded-pill">Get Started</button>
+        </form>
+
+        <div class="divider my-4 text-center">Or sign up as</div>
+        <div class="d-grid gap-3">
+          <a href="{{ url_for('register_student') }}" class="btn btn-outline-success rounded-pill"><i class="bi bi-mortarboard me-2"></i>Sign Up as Student</a>
+          <a href="{{ url_for('register_landlord') }}" class="btn btn-outline-success rounded-pill"><i class="bi bi-building me-2"></i>Sign Up as Landlord</a>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4 flex-column flex-md-row gap-3">
+  <div>
+    <h1 class="display-6">My Dashboard</h1>
+    <p class="text-muted">Manage your property listings.</p>
+  </div>
+  <a href="{{ url_for('add_listing') }}" class="btn btn-success rounded-pill px-4">Add New Listing</a>
+</div>
+
+<div class="row gy-4">
+  {% for listing in listings %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card listing-card h-100 shadow-sm">
+        <img src="{{ listing['image_url'] }}" class="card-img-top" alt="{{ listing['title'] }}" />
+        <div class="card-body">
+          <h5 class="card-title">{{ listing['title'] }}</h5>
+          <p class="card-text text-muted mb-1"><strong>Location:</strong> {{ listing['location'] }}</p>
+          <p class="card-text text-success fw-bold">₱{{ "%.0f"|format(listing['price']) }} / month</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="{{ url_for('listing_detail', listing_id=listing['id']) }}" class="btn btn-outline-primary btn-sm">View</a>
+            <button class="btn btn-outline-warning btn-sm">Edit</button>
+            <button class="btn btn-outline-danger btn-sm">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12">
+      <div class="alert alert-info">You haven't added any listings yet. <a href="{{ url_for('add_listing') }}">Add your first listing</a>.</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
